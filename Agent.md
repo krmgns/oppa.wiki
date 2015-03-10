@@ -77,6 +77,17 @@ $agent->escape('id = %d', [1]);     // id = 1
 $agent->escape('id = %f', [1]);     // id = 1.000000
 $agent->escape('id = %F', [1]);     // id = 1.000000
 
+// all in one, if coder is some crazy but non-named params must be in order
+// out: sid = 'sid value', pid = 'pid value', a = 'aaa', tid = 'tid value', b = 9000.100000, c = 999
+$agent->prepare('sid = :sid, pid = :pid, a = ?, tid = :tid, b = %f, c = ?', [
+    'pid' => 'pid value',
+    'sid' => 'sid value',
+    'aaa',
+    '9000.1',
+    'tid' => 'tid value',
+    999
+]);
+
 // escape an identifier, result is `id`
 $agent->escapeIdentifier('id');
 $agent->escapeIdentifier('`id`');
