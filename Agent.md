@@ -41,3 +41,43 @@ print $result->getRowsAffected();
 // or 
 print $agent->rowsAffected();
 ```
+
+**Shortcut methods**
+```php
+// returns object or array by your fetch type configuration
+$agent->get('select * from `users` where `id` = ?', [1]);
+// returns array
+$agent->getAll('select * from `users` where `id` in(?,?,?)', [1,2,3]);
+
+// returns integer value as last insert id or null on fail
+$agent->insert('users', ['name' => 'Bob', 'old' => 35]);
+// returns array that contains last insert ids
+$agent->insert('users', [['name' => 'Bob', 'old' => 35], ['name' => 'Rick', 'old' => 45]]);
+
+// returns integer value that indicates affected rows
+$agent->update('users', ['name' => 'Veli', 'old' => 60], 'id = ?', [1]);
+
+// returns integer value that indicates affected rows
+$agent->delete('users', 'id = ?', [1]);
+```
+
+**Escape methods**
+```php
+// auto-detect id is integer
+$agent->escape('id = ?', [1]);     // id = 1
+
+// says id is string and cast as string
+$agent->escape('id = ?', ['1']);   // id = '1'
+$agent->escape('id = %s', ['1']);  // id = '1'
+$agent->escape('id = :id', ['id' => '1']);  // id = '1'
+$agent->escape('id = ?', ['1"']);  // id = '1\"'
+
+// casts id as integer
+$agent->escape('id = %d', [1]);     // id = 1
+$agent->escape('id = %f', [1]);     // id = 1.000000
+$agent->escape('id = %F', [1]);     // id = 1.000000
+
+// escape an identifier, result is `id`
+$agent->escapeIdentifier('id');
+$agent->escapeIdentifier('`id`');
+```
