@@ -1,11 +1,11 @@
-###Initializing###
+**Initializing**
 
 ```php
 use \Oppa\Configuration;
 $configuration = new Configuration($cfg);
 ```
 
-###Simple configuration for single connections.###
+**Simple configuration for single connections.**
 
 ```php
 $cfg = [
@@ -18,7 +18,7 @@ $cfg = [
 ];
 ```
 
-###Master/slave configuration for multiple connections.###
+**Master/slave configuration for multiple connections.**
 
 ```php
 $cfg = [
@@ -37,7 +37,7 @@ $cfg = [
 ];
 ```
 
-###Extra options###
+**Extra options**
 
 ```php
 // change fetch type
@@ -67,7 +67,7 @@ $cfg.query_log_directory => '/path/to/.logs/db' // @required
 $cfg.query_log_filename_format => 'Y-m-d'
 ```
 
-###Using methods###
+**Using methods**
 
 ```php
 $configuration->set('foo', 1);
