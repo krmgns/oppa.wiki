@@ -8,7 +8,6 @@ $agent = $db->getConnection()->getAgent();
 // do work and get worker Result object 
 // that can be iterated after each "select" command
 $result = $agent->query('select * from `users`');
-var_dump($result->getData());
 foreach ($result as $user) {
     print $user->name;
 }
@@ -17,4 +16,7 @@ foreach ($result as $user) {
 $agent->query('select * from `users`');
 $result = $agent->getResult();
 ...
+
+var_dump($result);
+var_dump($result->getData());
 ```
