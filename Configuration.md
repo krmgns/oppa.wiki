@@ -4,21 +4,6 @@
 use \Oppa\Configuration;
 $configuration = new Configuration($cfg);
 ```
-** Using methods
-
-```php
-$configuration->set('foo', 1);
-var_dump($configuration->get('foo')); // int(1)
-var_dump($configuration->get('noneexists')); // NULL
-var_dump($configuration->get('noneexists', 0)); // int(0)
-// or
-$configuration->foo = 1;
-var_dump($configuration->foo); // int(1)
-var_dump($configuration->noneexists); // NULL
-
-// get all options as array
-$configuration->toArray();
-```
 
 ** Simple configuration for single connections.
 ```php
@@ -73,9 +58,26 @@ $cfg.profiling => true
 
 // activate query logging
 // notice: oppa tries to secure your directory, but also it is your responsibility
-$cfg.query_log => true,
-$cfg.query_log_level => \Oppa\Logger::ALL,
+$cfg.query_log => true
+$cfg.query_log_level => \Oppa\Logger::ALL
 // or 
-$cfg.query_log_level => \Oppa\Logger::INFO | \Oppa\Logger::FAIL,
-$cfg.query_log_directory => '/path/to/.logs/db', // @required
-$cfg.query_log_filename_format => 'Y-m-d',
+$cfg.query_log_level => \Oppa\Logger::INFO | \Oppa\Logger::FAIL
+$cfg.query_log_directory => '/path/to/.logs/db' // @required
+$cfg.query_log_filename_format => 'Y-m-d'
+```
+
+** Using methods
+
+```php
+$configuration->set('foo', 1);
+var_dump($configuration->get('foo')); // int(1)
+var_dump($configuration->get('noneexists')); // NULL
+var_dump($configuration->get('noneexists', 0)); // int(0)
+// or
+$configuration->foo = 1;
+var_dump($configuration->foo); // int(1)
+var_dump($configuration->noneexists); // NULL
+
+// get all options as array
+$configuration->toArray();
+```
