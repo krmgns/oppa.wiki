@@ -19,7 +19,7 @@ $db->disconnect('localhost');
 
 // err!
 $db->getConnection();
-$db->getConnection('$cfg.database.host'); 
+$db->getConnection('localhost'); 
 ```
 
 **Master/slave connection for multiple databases**
