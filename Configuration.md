@@ -63,7 +63,7 @@ $cfg.query_log => true
 $cfg.query_log_level => \Oppa\Logger::ALL
 // or 
 $cfg.query_log_level => \Oppa\Logger::INFO | \Oppa\Logger::FAIL
-$cfg.query_log_directory => '/path/to/.logs/db' // @required
+$cfg.query_log_directory => '/path/to/.logs/db' // @required if query_log=true
 $cfg.query_log_filename_format => 'Y-m-d'
 
 // error handler options (used for only query errors)
