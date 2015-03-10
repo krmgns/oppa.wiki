@@ -1,5 +1,3 @@
-###Configuration##
-
 ** Initializing
 
 ```php
