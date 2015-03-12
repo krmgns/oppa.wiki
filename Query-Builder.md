@@ -66,7 +66,7 @@ $qb->delete()->where('id in(?)', [[931,932]])->limit(10);
 
 Let's build some complex query.
 
-Tip: Use `joinUsing()` or `joinLeftUsing()` if `USING(foo)` needed instead of `ON (foo=bar)`
+Tip: Use `joinUsing()` or `joinLeftUsing()` if `USING(foo)` needed instead of `ON (foo=bar)`.
 
 ```php
 // set target table
