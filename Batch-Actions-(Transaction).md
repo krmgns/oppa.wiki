@@ -1,1 +1,27 @@
-...
+```php
+// get batch object
+$batch = $agent->getBatch();
+
+// set autocommit=0
+$batch->lock();
+try {
+    $batch->queue('insert into `users` values(null,?,?)', ['John', 25]);
+    $batch->queue('insert into `users` values(null,?,?)', ['Boby', 35]);
+    $batch->queue('insert into `uzerz` values(null,?,?)', ['Eric', 15]); // boom!
+    // commit
+    $batch->run();
+} catch (\Exception $e) {
+    print($e->getMessage());
+    // rollback & set autocommit=1
+    $batch->cancel();
+}
+// set autocommit=1
+$batch->unlock();
+
+// get insert ids if success
+foreach ($batch->getResult() as $result) {
+    print($result->getId());
+}
+
+// remove query queue and empty result array
+$batch->reset();
