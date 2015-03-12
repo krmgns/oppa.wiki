@@ -58,7 +58,7 @@ $cfg.database.connect_options => ['mysqli_opt_connect_timeout' => 5, ...]
 $cfg.profiling => true
 
 // activate query logging
-// notice: oppa tries to secure your directory, but also it is your responsibility
+// notice: oppa tries to secure your log directory, but also it is your responsibility
 $cfg.query_log => true
 $cfg.query_log_level => \Oppa\Logger::ALL
 // or 
