@@ -7,6 +7,8 @@ See the list below.
 * [Configuration](https://github.com/qeremy/oppa/wiki/Configuration)
 * [Connections](https://github.com/qeremy/oppa/wiki/Connections)
 * [Agent](https://github.com/qeremy/oppa/wiki/Agent)
+* [Query Builder](https://github.com/qeremy/oppa/wiki/Query-Builder)
+* [Query Results](https://github.com/qeremy/oppa/wiki/Query-Results)
 * [Profiler](https://github.com/qeremy/oppa/wiki/Profiler)
 * [Logger](https://github.com/qeremy/oppa/wiki/Logger)
 * [Error Handling](https://github.com/qeremy/oppa/wiki/Error-Handling)
