@@ -9,6 +9,7 @@ See the list below.
 * [Agent](https://github.com/qeremy/oppa/wiki/Agent)
 * [Query Builder](https://github.com/qeremy/oppa/wiki/Query-Builder)
 * [Query Results](https://github.com/qeremy/oppa/wiki/Query-Results)
+* [Batch Actions (Transaction)](https://github.com/qeremy/oppa/wiki/Batch-Actions-(Transaction))
 * [Profiler](https://github.com/qeremy/oppa/wiki/Profiler)
 * [Logger](https://github.com/qeremy/oppa/wiki/Logger)
 * [Error Handling](https://github.com/qeremy/oppa/wiki/Error-Handling)
