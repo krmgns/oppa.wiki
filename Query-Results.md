@@ -1,4 +1,4 @@
-Query result should be two types after query actions. Let's see these examples.
+Query result should be two types after query actions. 
 
 In this example, result will be `Oppa\Database\Query\Result`;
 ```php
