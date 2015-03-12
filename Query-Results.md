@@ -25,7 +25,7 @@ $firstUser = $result->first();
 $lastUser = $result->last();
 ```
 
-But, in here will be array or object or null;
+But here, will be array or object or null;
 ```php
 $user = $agent->get('select * from `users`');
 print $user->name;
