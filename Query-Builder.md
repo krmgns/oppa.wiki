@@ -1,5 +1,3 @@
-Query builder will help you if you don't like raw SQL queries.
-
 **Using**
 ```php
 // use and init with exists $db
