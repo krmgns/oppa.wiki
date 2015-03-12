@@ -38,3 +38,4 @@ $profiler->getProfileAll();
 
 // reset all data on profiler
 $profiler->reset();
+```
