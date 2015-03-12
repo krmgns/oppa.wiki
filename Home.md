@@ -10,6 +10,7 @@ See the list below.
 * [Query Builder](https://github.com/qeremy/oppa/wiki/Query-Builder)
 * [Query Results](https://github.com/qeremy/oppa/wiki/Query-Results)
 * [Batch Actions (Transaction)](https://github.com/qeremy/oppa/wiki/Batch-Actions-(Transaction))
+* [ORM](https://github.com/qeremy/oppa/wiki/ORM)
 * [Profiler](https://github.com/qeremy/oppa/wiki/Profiler)
 * [Logger](https://github.com/qeremy/oppa/wiki/Logger)
 * [Error Handling](https://github.com/qeremy/oppa/wiki/Error-Handling)
