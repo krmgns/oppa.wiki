@@ -8,8 +8,6 @@ $qb = new QueryBuilder($db->getConnection());
 $qb->setTable('users');
 ```
 
-Simple using is;
-
 ```php
 // SELECT * FROM users
 $qb->select('*');                               
