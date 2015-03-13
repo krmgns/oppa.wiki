@@ -90,7 +90,7 @@ You can work with related tables with `\Oppa\Orm` and all you need to fulfill `$
 Notice: For now, only `join`, `left join`, `group by` and `delete` options are valid. 
 
 - `join` and `left join` options will trigger same statements in MySQL and `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
-- It is recommended to set `group by` option to prevent any join conflicts.
+- It is recommended to set `group by` option to prevent join action conflicts.
 
 ```php
 class Users extends \Oppa\Orm {
