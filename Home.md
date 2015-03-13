@@ -26,11 +26,10 @@ If it sounds complicated, take a look these examples.
 use \Oppa\Configuration;
 use \Oppa\Database\Factory;
 
-// set a worker class
+// set a proxy class
 class Db
 {
     private static $instance;
-
     private $db;
     private $cfg = [
         'agent'    => 'mysqli',
@@ -51,7 +50,6 @@ class Db
                 Factory::build(new Configuration(self::$instance->cfg));
             self::$instance->db->connect();
         }
-
         return self::$instance;
     }
 
@@ -89,10 +87,9 @@ function db_init() {
     if (!isset($GLOBALS['$db'])) {
         $db = Factory::build(new Configuration($cfg));
         $db->connect();
-        // store db
+        // store db object
         $GLOBALS['$db'] = $db;
     }
-
     return $GLOBALS['$db'];
 }
 
