@@ -1,8 +1,10 @@
+First, you need to set `$db` that be working with.
 ```php
-// set orm database
 \Oppa\Orm::setDatabase($db);
+```
 
-// simple define a class that extends Oppa\Orm
+Then, simple define a class that extends Oppa\Orm.
+```php
 class Users extends \Oppa\Orm {
     protected $table = 'users';
     protected $primaryKey = 'id';
@@ -18,9 +20,12 @@ var_dump($user);
 
 // check user found?
 if ($user->isFound()) {
-    print($user->name);
+    print $user->name;
 }
+```
 
+Fetching objects.
+```php
 // find all
 $users = $usersObject->findAll();
 // find many that id=1,2,3
@@ -28,12 +33,16 @@ $users = $usersObject->findAll([1,2,3]);
 $users = $usersObject->findAll('id in(?)', [[1,2,3]]);
 $users = $usersObject->findAll('id in(?,?,?)', [1,2,3]);
 var_dump($users);
+
 foreach ($users as $user) {
-    print($user->name);
+    print $user->name;
 }
 $users = $usersObject->findAll([1111111111,2222222222,3333333333]);
 var_dump($users->isFound()); // false
+```
 
+** Inserting an object.
+```
 // insert a user
 $user = $usersObject->entity();
 $user->name = 'Ali';
@@ -41,9 +50,12 @@ $user->old  = 40;
 var_dump($user->save());
 // or
 $user = $usersObject->save($user);
-// here we see "id" will be filled with last insert id
+// here we will see "id" property filled with last insert id
 var_dump($user);
+```
 
+** Updating an object.
+```php
 // update a user "id=1"
 $user = $usersObject->entity();
 $user->id   = 1;
@@ -55,7 +67,10 @@ var_dump($usersObject->save($user));
 $user = $usersObject->find(1);
 $user->old = 100;
 var_dump($user->save());
+```
 
+** Removing an object.
+```php
 // remove a user "id=1"
 $result = $usersObject->remove(1);
 var_dump($result);
@@ -63,7 +78,7 @@ var_dump($result);
 // remove a user that already exists "id=1"
 $user = $usersObject->find(1);
 var_dump($user->remove());
-
+```
 // remove users "id=1,2,3"
 $result = $usersObject->remove([1,2,3]);
 var_dump($result);
