@@ -87,10 +87,11 @@ var_dump($result);
 
 You can work with related tables with `\Oppa\Orm` and all you need to fulfill `$relations` property in your ORM object.
 
-Notice: For now, only `join`, `left join`, `group by` and `delete` options are valid. 
+Notice: For now, only `select` and `delete` options are valid. 
 
-- `join` and `left join` options will trigger same statements in MySQL and `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
+- In `select` options `join` and `left join` directives will trigger same statements in MySQL.
 - It is recommended to set `group by` option to prevent join action conflicts.
+- `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
 
 ```php
 class Users extends \Oppa\Orm {
