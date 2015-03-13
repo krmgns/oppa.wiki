@@ -2,7 +2,7 @@
 
 Oppa starts to work first with given configuration array and creates a fresh Database object using Database\Factory. Goes to Connector to get created a Connection object if not already connected to the same host even with master/slave directives (otherwise returns existing Connection object). Assigns an Agent object (actually that guy does all stuff) to work with target database.
 
-In Agent object, you can find a few nice tools like Batch, Result, Logger and Profiler that make the things easy for you. Also you will be able to use many useful methods of it. 
+In Agent object, you can find a few nice tools like Batch, Result, Logger and Profiler that make the things easy for you. You will be also able to use many useful methods of it. 
 ```shell
 -> Configuration
 -> Create a Database Object
