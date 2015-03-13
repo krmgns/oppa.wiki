@@ -14,5 +14,3 @@ See the list below.
 * [Profiler](https://github.com/qeremy/oppa/wiki/Profiler)
 * [Logger](https://github.com/qeremy/oppa/wiki/Logger)
 * [Error Handling](https://github.com/qeremy/oppa/wiki/Error-Handling)
-
-// will be detailed more..
