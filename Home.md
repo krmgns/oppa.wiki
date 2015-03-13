@@ -4,7 +4,7 @@
 -> Create a Database Object
    -> Create a Connector Object 
       -> Create a Connection Object 
-         -> Create an Agent Object
+         -> Assign an Agent Object
             -> Batch Object (auto-created)
                -> "handle transactions"
             -> Result Object (auto-created)
