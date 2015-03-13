@@ -1,6 +1,6 @@
 **Oppa Workflow**
 ```shell
-Configuration
+-> Configuration
 -> Create a Database Object
    -> Create a Connector Object 
       -> Create a Connection Object 
