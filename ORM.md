@@ -58,9 +58,8 @@ var_dump($user);
 ```php
 // update a user "id=1"
 $user = $usersObject->entity();
-$user->id   = 1;
-$user->name = 'Ali';
-$user->old  = 55;
+$user->id  = 1;
+$user->old = 55;
 var_dump($usersObject->save($user));
 
 // update a user that already exists "id=1"
