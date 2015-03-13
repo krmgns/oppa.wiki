@@ -19,6 +19,8 @@ In Agent object, you can find a few nice tools like Batch, Result, Logger and Pr
                -> "handle connection and mostly query profiling"
 ```
 
+If it sounds complicated, take a look these examples.
+ 
 **Simple OOP Implementation**
 ```php
 use \Oppa\Configuration;
