@@ -102,10 +102,12 @@ class Users extends \Oppa\Orm {
     protected $relations = [
         'select' => [
             'left join' => [
-                ['table' => 'users_score', 'foreign_key' => 'user_id', 'using' => false,
-                    'fields' => ['sum(score) as score']],
-                ['table' => 'users_login', 'foreign_key' => 'user_id', 'using' => false,
-                    'fields' => ['date_format(from_unixtime(login), "%Y-%m-%d %H:%i:%s") as login']],
+                ['table' => 'users_score', 'foreign_key' => 'user_id', 
+                 'using' => false, 
+                 'fields' => ['sum(score) as score']],
+                ['table' => 'users_login', 'foreign_key' => 'user_id', 
+                 'using' => false,
+                 'fields' => ['date_format(from_unixtime(login), "%Y-%m-%d %H:%i:%s") as login']],
             ],
             'group by' => 'users.id',
         ],
