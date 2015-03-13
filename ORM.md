@@ -142,16 +142,11 @@ class Users extends \Oppa\Orm {
     protected $primaryKey = 'id';
     protected $selectFields = ['id', 'name'];
 
-    public function getLastLogin() {
-        return strftime('%Y-%m-%d %H:%M:%S', $this->login);
-    }
-
     public function getPageLink() {
         return sprintf('<a href="user.php?id=%d">%s</a>', $this->id, $this->name);
     }
 }
 
 $user = (new Users())->find(1);
-print $user->getLastLogin(); // 2015-01-12 20:00:52
 print $user->getPageLink();  // <a href="user.php?id=1">Kerem</a>
 ```
