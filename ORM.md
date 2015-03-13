@@ -102,11 +102,9 @@ class Users extends \Oppa\Orm {
     protected $relations = [
         'select' => [
             'left join' => [
-                ['table' => 'users_score', 'foreign_key' => 'user_id', 
-                 'using' => false, 
+                ['table' => 'users_score', 'foreign_key' => 'user_id', 'using' => false, 
                  'fields' => ['sum(score) as score']],
-                ['table' => 'users_login', 'foreign_key' => 'user_id', 
-                 'using' => false,
+                ['table' => 'users_login', 'foreign_key' => 'user_id', 'using' => false,
                  'fields' => ['date_format(from_unixtime(login), "%Y-%m-%d %H:%i:%s") as login']],
             ],
             'group by' => 'users.id',
@@ -118,22 +116,37 @@ class Users extends \Oppa\Orm {
     ];
 }
 
-// then result will like this
-$usersObject = new Users();
-
-$user = $usersObject->find(1);
+$user = (new Users())->find(1);
 print $user->score;
+// result 30
 
 print_r($user);
+// result
+// Oppa\Orm\Entity Object
+// (
+//     [data:private] => Array
+//         (
+//             [id] => 1
+//             [name] => Kerem
+//             [score] => 30
+//             [login] => 2015-01-12 20:00:52
+//         )
+//     ...
+```
 
-Oppa\Orm\Entity Object
-(
-    [data:private] => Array
-        (
-            [id] => 1
-            [name] => Kerem
-            [score] => 30
-            [login] => 2015-01-12 20:00:52
-        )
-    ...
+**Defining object methods**
+
+```php
+class Users extends \Oppa\Orm {
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    protected $selectFields = ['id', 'name'];
+
+    public function getPageLink() {
+        return sprintf('<a href="user.php?id=%d">%s</a>', $this->id, $this->name);
+    }
+}
+
+$user = (new Users())->find(1);
+print $user->getPageLink(); // <a href="user.php?id=1">Kerem</a>
 ```
