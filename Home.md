@@ -19,7 +19,7 @@ In Agent object, you can find a few nice tools like Batch, Result, Logger and Pr
                -> "handle connection and mostly query profiling"
 ```
 
-If it sounds complicated, take a look these examples.
+If it sounds complicated and don't wanna use it as is, take a look these examples.
  
 **Simple OOP Implementation**
 ```php
