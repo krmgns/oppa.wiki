@@ -24,7 +24,7 @@ Array
     [total] => 0.0007150173
 )
 
-// last query pprocess time @return array
+// last query pprocess time
 print_r($profiler->getProfile($profiler::LAST_QUERY));
 Array
 (
