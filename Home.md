@@ -43,7 +43,8 @@ class Database
     public static function getInstance() {
         if (self::$instance == null) {
             self::$instance = new self();
-            self::$instance->db = Factory::build(new Configuration(self::$instance->cfg));
+            self::$instance->db = 
+                Factory::build(new Configuration(self::$instance->cfg));
             self::$instance->db->connect();
         }
         return self::$instance;
