@@ -1,3 +1,4 @@
+```php
 // set orm database
 \Oppa\Orm::setDatabase($db);
 
@@ -66,3 +67,4 @@ var_dump($user->remove());
 // remove users "id=1,2,3"
 $result = $usersObject->remove([1,2,3]);
 var_dump($result);
+```
