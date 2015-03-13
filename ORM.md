@@ -3,7 +3,7 @@ First, you need to set `$db` that be working with.
 \Oppa\Orm::setDatabase($db);
 ```
 
-Then, simple define a class that extends Oppa\Orm.
+Then, simple define a class that extends `Oppa\Orm`.
 ```php
 class Users extends \Oppa\Orm {
     protected $table = 'users';
@@ -24,7 +24,7 @@ if ($user->isFound()) {
 }
 ```
 
-Fetching objects.
+** Fetching objects.
 ```php
 // find all
 $users = $usersObject->findAll();
@@ -42,7 +42,7 @@ var_dump($users->isFound()); // false
 ```
 
 ** Inserting an object.
-```
+```php
 // insert a user
 $user = $usersObject->entity();
 $user->name = 'Ali';
@@ -78,8 +78,60 @@ var_dump($result);
 // remove a user that already exists "id=1"
 $user = $usersObject->find(1);
 var_dump($user->remove());
-```
+
 // remove users "id=1,2,3"
 $result = $usersObject->remove([1,2,3]);
 var_dump($result);
+```
+
+**Working with relations**
+
+You can work with related tables with `\Oppa\Orm` and all you need to fulfill `$relations` property in your ORM object.
+
+Notice: For now, only `join`, `left join`, `group by` and `delete` options are valid. 
+
+- `join` and `left join` options will trigger same statements in MySQL and `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
+- It is recommended to set `group by` option to prevent any join conflicts.
+
+```php
+class Users extends \Oppa\Orm {
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    protected $selectFields = ['id', 'name'];
+
+    protected $relations = [
+        'select' => [
+            'left join' => [
+                ['table' => 'users_score', 'foreign_key' => 'user_id', 'using' => false,
+                    'fields' => ['sum(score) as score']],
+                ['table' => 'users_login', 'foreign_key' => 'user_id', 'using' => false,
+                    'fields' => ['date_format(from_unixtime(login), "%Y-%m-%d %H:%i:%s") as login']],
+            ],
+            'group by' => 'users.id',
+        ],
+        'delete' => [
+            ['table' => 'users_score', 'foreign_key' => 'user_id'],
+            ['table' => 'users_login', 'foreign_key' => 'user_id']
+        ]
+    ];
+}
+
+// then result will like this
+$usersObject = new Users();
+
+$user = $usersObject->find(1);
+print $user->score;
+
+print_r($user);
+
+Oppa\Orm\Entity Object
+(
+    [data:private] => Array
+        (
+            [id] => 1
+            [name] => Kerem
+            [score] => 30
+            [login] => 2015-01-12 20:00:52
+        )
+    ...
 ```
