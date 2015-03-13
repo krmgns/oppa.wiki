@@ -23,7 +23,7 @@ use \Oppa\Configuration;
 use \Oppa\Database\Factory;
 
 // set a worker class
-class Database
+class Db
 {
     private static $instance;
 
@@ -40,7 +40,7 @@ class Database
     private function __clone() {}
     private function __construct() {}
 
-    public static function getInstance() {
+    public static function init() {
         if (self::$instance == null) {
             self::$instance = new self();
             self::$instance->db = 
@@ -56,7 +56,7 @@ class Database
 }
 
 // get database instance
-$db = Database::getInstance();
+$db = Db::init();
 
 // make a regular query
 $users = $db->query("select * from `users` limit 3");
