@@ -14,7 +14,7 @@ In Agent object, you can find a few nice tools like Batch, Result, Logger and Pr
             -> Result Object (auto-created)
                -> "handle query results"
             -> Logger (optional)
-               -> "handle query results"
+               -> "handle connection/query/event/error logging"
             -> Profiler (optional)
                -> "handle connection and mostly query profiling"
 ```
