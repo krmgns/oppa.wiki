@@ -57,6 +57,12 @@ $cfg.database.connect_options => ['mysqli_opt_connect_timeout' => 5, ...]
 // activate profiling
 $cfg.profiling => true
 
+// type converting on result data
+$cfg.map_result = true
+// this needs option above and notice that
+// works only if field tinyint(1) and field value === 1|0 (please use carefully!)
+$cfg.map_result_tiny2bool = true|false
+
 // activate query logging
 // notice: oppa tries to secure your log directory, but also it is your responsibility
 $cfg.query_log => true
