@@ -58,6 +58,7 @@ $cfg.database.connect_options => ['mysqli_opt_connect_timeout' => 5, ...]
 $cfg.profiling => true
 
 // type converting on result data
+// implemented for only (all)int's and float|double|decimal|real
 $cfg.map_result = true
 // this needs option above and notice that
 // works only if field tinyint(1) and field value === 1|0 (please use carefully!)
