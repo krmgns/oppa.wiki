@@ -84,13 +84,13 @@ static $cfg = [
 
 function db_init() {
     global $cfg;
-    if (!isset($GLOBALS['$db'])) {
+    if (!isset($GLOBALS['@db'])) {
         $db = Factory::build(new Configuration($cfg));
         $db->connect();
         // store db object
-        $GLOBALS['$db'] = $db;
+        $GLOBALS['@db'] = $db;
     }
-    return $GLOBALS['$db'];
+    return $GLOBALS['@db'];
 }
 
 function db_query($sql, array $params = null) {
