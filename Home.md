@@ -26,7 +26,7 @@ If it sounds complicated and don't wanna use it as is, take a look at these exam
 use \Oppa\Configuration;
 use \Oppa\Database\Factory;
 
-// set a proxy class
+// define a proxy class
 class Db
 {
     private static $instance;
@@ -40,9 +40,11 @@ class Db
         ]
     ];
 
+    // forbid idle actions
     private function __clone() {}
     private function __construct() {}
 
+    // mighty singleton stuff
     public static function init() {
         if (self::$instance == null) {
             self::$instance = new self();
@@ -53,6 +55,7 @@ class Db
         return self::$instance;
     }
 
+    // proxy (shortcut) method
     public function query($sql, array $params = null) {
         return $this->db->getConnection()->getAgent()->query($sql, $params);
     }
@@ -82,6 +85,7 @@ static $cfg = [
     ]
 ];
 
+// singleton trick (?)
 function db_init() {
     global $cfg;
     if (!isset($GLOBALS['@db'])) {
@@ -93,6 +97,7 @@ function db_init() {
     return $GLOBALS['@db'];
 }
 
+// proxy (shortcut) function
 function db_query($sql, array $params = null) {
     // get database instance
     $db = db_init();
