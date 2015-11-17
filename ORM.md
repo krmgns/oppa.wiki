@@ -147,11 +147,12 @@ class Users extends \Oppa\Orm {
     }
 
     public function getUserLink() {
-        return sprintf('<a href="user.php?id=%d">%s</a>', $this->id, $this->getFullName());
+        return sprintf('<a href="user.php?id=%d">%s</a>', 
+            $this->id, $this->getFullName());
     }
 }
 
 $user = (new Users())->find(1);
-print $user->getUserLink(); // Kerem Güneş
+print $user->getFullName(); // Kerem Güneş
 print $user->getUserLink(); // <a href="user.php?id=1">Kerem</a>
 ```
