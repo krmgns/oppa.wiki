@@ -154,5 +154,5 @@ class Users extends \Oppa\Orm {
 
 $user = (new Users())->find(1);
 print $user->getFullName(); // Kerem Güneş
-print $user->getUserLink(); // <a href="user.php?id=1">Kerem</a>
+print $user->getUserLink(); // <a href="user.php?id=1">Kerem Güneş</a>
 ```
