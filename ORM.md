@@ -140,13 +140,18 @@ print_r($user);
 class Users extends \Oppa\Orm {
     protected $table = 'users';
     protected $primaryKey = 'id';
-    protected $selectFields = ['id', 'name'];
+    protected $selectFields = ['id', 'first_name', 'last_name'];
 
-    public function getPageLink() {
-        return sprintf('<a href="user.php?id=%d">%s</a>', $this->id, $this->name);
+    public function getFullName() {
+        return sprintf('%s %s', $this->first_name, $this->last_name);
+    }
+
+    public function getUserLink() {
+        return sprintf('<a href="user.php?id=%d">%s</a>', $this->id, $this->getFullName());
     }
 }
 
 $user = (new Users())->find(1);
-print $user->getPageLink();  // <a href="user.php?id=1">Kerem</a>
+print $user->getUserLink(); // Kerem Güneş
+print $user->getUserLink(); // <a href="user.php?id=1">Kerem</a>
 ```
