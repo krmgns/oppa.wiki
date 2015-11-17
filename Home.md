@@ -99,7 +99,6 @@ function db_init() {
 
 // proxy (shortcut) function
 function db_query($sql, array $params = null) {
-    // get database instance
     $db = db_init();
     return $db->getConnection()->getAgent()->query($sql, $params);
 }
