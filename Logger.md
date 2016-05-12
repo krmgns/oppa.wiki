@@ -21,5 +21,5 @@ $cfg.query_log_directory => '/path/to/.logs/db'
 Logger designed for internal purposes, but could be used for others as well.
 
 ```php
-$logger->log(int $level, string $message);
+$logger->log(\Oppa\Logger::WARN, 'Something is weird.. *_*');
 ```
