@@ -1,11 +1,15 @@
 First, you need to set `$db` that be working with.
 ```php
-\Oppa\Orm::setDatabase($db);
+use Oppa\Orm\Orm;
+
+Orm::setDatabase($db);
 ```
 
 Then, simple define a class that extends `Oppa\Orm`.
 ```php
-class Users extends \Oppa\Orm {
+use Oppa\Orm\Orm;
+
+class Users extends Orm {
     protected $table = 'users';
     protected $primaryKey = 'id';
     protected $selectFields = ['id', 'name', 'old'];
@@ -16,7 +20,7 @@ $usersObject = new Users();
 
 // find one that id=1
 $user = $usersObject->find(1);
-var_dump($user);
+dump $user;
 
 // check user found?
 if ($user->isFound()) {
@@ -32,13 +36,13 @@ $users = $usersObject->findAll();
 $users = $usersObject->findAll([1,2,3]);
 $users = $usersObject->findAll('id in(?)', [[1,2,3]]);
 $users = $usersObject->findAll('id in(?,?,?)', [1,2,3]);
-var_dump($users);
+dump $users;
 
 foreach ($users as $user) {
     print $user->name;
 }
 $users = $usersObject->findAll([1111111111,2222222222,3333333333]);
-var_dump($users->isFound()); // false
+dump $users->isFound(); // false
 ```
 
 ** Inserting an object.
@@ -47,11 +51,11 @@ var_dump($users->isFound()); // false
 $user = $usersObject->entity();
 $user->name = 'Ali';
 $user->old  = 40;
-var_dump($user->save());
+dump $user->save();
 // or
 $user = $usersObject->save($user);
 // here we will see "id" property filled with last insert id
-var_dump($user);
+dump $user;
 ```
 
 ** Updating an object.
@@ -60,27 +64,27 @@ var_dump($user);
 $user = $usersObject->entity();
 $user->id  = 1;
 $user->old = 55;
-var_dump($usersObject->save($user));
+dump $usersObject->save($user);
 
 // update a user that already exists "id=1"
 $user = $usersObject->find(1);
 $user->old = 100;
-var_dump($user->save());
+dump $user->save();
 ```
 
 ** Removing an object.
 ```php
 // remove a user "id=1"
 $result = $usersObject->remove(1);
-var_dump($result);
+dump $result;
 
 // remove a user that already exists "id=1"
 $user = $usersObject->find(1);
-var_dump($user->remove());
+dump $user->remove();
 
 // remove users "id=1,2,3"
 $result = $usersObject->remove([1,2,3]);
-var_dump($result);
+dump $result;
 ```
 
 **Working with relations**
@@ -94,7 +98,9 @@ Notice: For now, only `select` and `delete` options are valid.
 - `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
 
 ```php
-class Users extends \Oppa\Orm {
+use Oppa\Orm\Orm;
+
+class Users extends Orm {
     protected $table = 'users';
     protected $primaryKey = 'id';
     protected $selectFields = ['id', 'name'];
@@ -117,8 +123,7 @@ class Users extends \Oppa\Orm {
 }
 
 $user = (new Users())->find(1);
-print $user->score;
-// result 30
+print $user->score; // result 30
 
 print_r($user);
 // result
@@ -136,8 +141,12 @@ print_r($user);
 
 **Defining object methods**
 
+You can define trivial methods in ORM objects and all these methods will be bound returning entity objects.
+
 ```php
-class Users extends \Oppa\Orm {
+use Oppa\Orm\Orm;
+
+class Users extends Orm {
     protected $table = 'users';
     protected $primaryKey = 'id';
     protected $selectFields = ['id', 'first_name', 'last_name'];
@@ -147,7 +156,7 @@ class Users extends \Oppa\Orm {
     }
 
     public function getUserLink() {
-        return sprintf('<a href="user.php?id=%d">%s</a>', 
+        return sprintf('<a href="user.php?id=%s">%s</a>', 
             $this->id, $this->getFullName());
     }
 }
