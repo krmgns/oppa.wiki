@@ -41,6 +41,7 @@ dump $users;
 foreach ($users as $user) {
     print $user->name;
 }
+
 $users = $usersObject->findAll([1111111111,2222222222,3333333333]);
 dump $users->isFound(); // false
 ```
