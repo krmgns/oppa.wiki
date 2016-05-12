@@ -1,6 +1,6 @@
 Query result should be two types after query actions. 
 
-In this example, result will be `Oppa\Database\Query\Result`;
+In this example, result will be `Oppa\Query\Result\Result`;
 ```php
 $result = $agent->query('select * from `users`');
 // or
@@ -74,7 +74,7 @@ print $agent->delete('users', 'id = ?', [1]);                 // int 1
 print $agent->rowsAffected();                                 // int 1
 ```
 
-Reset `Oppa\Database\Query\Result` results;
+Reset results;
 ```php 
 $result->reset(); 
 ```
