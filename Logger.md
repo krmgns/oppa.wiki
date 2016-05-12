@@ -15,8 +15,11 @@ $cfg.query_log_level => \Oppa\Logger::ALL
 $cfg.query_log_level => \Oppa\Logger::WARN | \Oppa\Logger::FAIL
 
 // this option is required if query_log=true
-$cfg.query_log_directory => '/path/to/.logs/db' 
+$cfg.query_log_directory => '/path/to/.logs/db'
+```
 
-// set filename format, that creates a file like 2015-03-01.log
-$cfg.query_log_filename_format => 'Y-m-d'
+Logger designed for internal purposes, but could be used for others as well.
+
+```php
+$logger->log(int $level, string $message);
 ```
