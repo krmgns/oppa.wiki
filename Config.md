@@ -3,7 +3,7 @@
 ```php
 use Oppa\Config;
 
-$configuration = new Config($cfg);
+$config = new Config(array $cfg);
 ```
 
 **Simple configuration for single connections.**
@@ -84,15 +84,15 @@ $cfg.query_error_handler => function($exception, $query, $queryParams) {
 **Using methods**
 
 ```php
-$configuration->set('foo', 1);
-var_dump($configuration->get('foo')); // int(1)
-var_dump($configuration->get('noneexists')); // NULL
-var_dump($configuration->get('noneexists', 0)); // int(0)
+$config->set('foo', 1);
+dump $config->get('foo'); // int(1)
+dump $config->get('noneexists'); // NULL
+dump $config->get('noneexists', 0); // int(0)
 // or
-$configuration->foo = 1;
-var_dump($configuration->foo); // int(1)
-var_dump($configuration->noneexists); // NULL
+$config->foo = 1;
+dump $config->foo; // int(1)
+dump $config->noneexists; // NULL
 
 // get all options as array
-$configuration->toArray();
+$config->toArray();
 ```
