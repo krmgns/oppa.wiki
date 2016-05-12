@@ -1,7 +1,7 @@
 **Using**
 ```php
 // use and init with exists $db
-use \Oppa\Database\Query\Builder as QueryBuilder;
+use \Oppa\Query\Builder as QueryBuilder;
 $qb = new QueryBuilder($db->getConnection());
 
 // set target table
@@ -25,15 +25,12 @@ $qb->select('id,name')->whereLike('(id LIKE ? OR name LIKE ?)', ['2%', '%Ke_rem%
 ```php
 // execute query
 $result = $qb->execute();
-$result = $qb->execute(callable $filter);
 
 // get one row
 $result = $qb->get();
-$result = $qb->get(callable $filter);
 
 // get all rows
 $result = $qb->getAll();
-$result = $qb->getAll(callable $filter);
 ```
 
 **Modifier Methods**
@@ -69,15 +66,17 @@ Tip: Use `joinUsing()` or `joinLeftUsing()` if `USING(foo)` needed instead of `O
 $qb->setTable('users u');
 
 // build query
-$qb->select('u.*, us.score, ul.login')
+$qb->select('u.*')
     ->aggregate('sum', 'us.score', 'sum_score')
-    ->join('users_score us', 'us.user_id=u.id') 
-    ->joinLeft('users_login ul', 'ul.user_id=u.id') 
-    ->where('u.id in(?,?,?)', [1,2,3])
+    ->join('users_score us', 'us.user_id=u.id')
+        ->selectMore('us.score')
+    ->joinLeft('users_login ul', 'ul.user_id=u.id')
+        ->selectMore('ul.login')
+    ->whereIn('u.id', [1,2,3])
     ->whereBetween('u.old', [30,50])
     ->whereNotNull('ul.login')
     ->groupBy('u.id')
-    ->orderBy('old')
+    ->orderBy('u.old')
     ->having('sum_score <= ?', [30])
     ->limit(0,10)
 ;
@@ -94,7 +93,7 @@ SELECT
 FROM users u 
 JOIN users_score us ON us.user_id=u.id 
 LEFT JOIN users_login ul ON ul.user_id=u.id 
-WHERE u.id in(1,2,3) AND u.old BETWEEN 30 AND 50 AND ul.login IS NOT NULL 
+WHERE u.id IN(1,2,3) AND u.old BETWEEN 30 AND 50 AND ul.login IS NOT NULL 
 GROUP BY u.id 
 HAVING sum_score <= 30 
 ORDER BY old 
