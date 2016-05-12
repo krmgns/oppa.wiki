@@ -1,8 +1,9 @@
 **Initializing**
 
 ```php
-use \Oppa\Configuration;
-$configuration = new Configuration($cfg);
+use Oppa\Config;
+
+$configuration = new Config($cfg);
 ```
 
 **Simple configuration for single connections.**
@@ -55,7 +56,7 @@ $cfg.database.master.port => 'port number'
 $cfg.database.connect_options => ['mysqli_opt_connect_timeout' => 5, ...]
 
 // activate profiling
-$cfg.profiling => true
+$cfg.profile => true
 
 // type converting on result data
 // implemented for only (all)int's and float|double|decimal|real
@@ -65,13 +66,12 @@ $cfg.map_result = true
 $cfg.map_result_tiny2bool = true|false
 
 // activate query logging
-// notice: oppa tries to secure your log directory, but also it is your responsibility
+// notice: Oppa tries to secure your log directory, but also it is your responsibility
 $cfg.query_log => true
 $cfg.query_log_level => \Oppa\Logger::ALL
 // or 
 $cfg.query_log_level => \Oppa\Logger::INFO | \Oppa\Logger::FAIL
-$cfg.query_log_directory => '/path/to/.logs/db' // @required if query_log=true
-$cfg.query_log_filename_format => 'Y-m-d'
+$cfg.query_log_directory => '/path/to/.logs/db' // required if query_log=true
 
 // error handler options (used for only query errors)
 // this options special for error handling, you can throw error
