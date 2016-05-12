@@ -1,7 +1,9 @@
 **Initializing**
 ```php
-$db = Database\Factory::build(new Configuration($cfg));
-$con = $db->connect()->getConnection();
+use Oppa\Database;
+
+$db = new Database($cfg);
+dump $db->connect()->getConnection();
 ```
 
 **Simple connection for single database**
@@ -17,7 +19,7 @@ $db->getConnection('localhost'); // assuming $cfg.database.host = localhost
 $db->disconnect();
 $db->disconnect('localhost');
 
-// err!
+// null (after disconnect call)
 $db->getConnection();
 $db->getConnection('localhost'); 
 ```
@@ -36,9 +38,9 @@ $db->connect('slave'); // random
 $db->connect('slave1.mysql.local');
 $db->connect('slave2.mysql.local');
 $db->connect('slave3.mysql.local');
-$db->connect('slave3.mysql.local'); // no more try to connect
-$db->connect('slave3.mysql.local'); // no more try to connect
-$db->connect('slave3.mysql.local'); // no more try to connect
+$db->connect('slave3.mysql.local'); // no more try to connect for slave3, return exists
+$db->connect('slave3.mysql.local'); // no more try to connect for slave3, return exists
+$db->connect('slave3.mysql.local'); // no more try to connect for slave3, return exists
 
 // get master connection
 $db->getConnection();
