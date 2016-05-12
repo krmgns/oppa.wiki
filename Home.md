@@ -23,22 +23,21 @@ If it sounds complicated and don't wanna use it as is, take a look at these exam
  
 **Simple OOP Implementation**
 ```php
-use \Oppa\Configuration;
-use \Oppa\Database\Factory;
+use \Oppa\Database;
 
 // define a proxy class
 class Db
 {
     private static $instance;
-    private $db;
-    private $cfg = [
+    private static $cfg = [
         'agent'    => 'mysqli',
         'database' => [
-            'host'     => 'localhost',  'name'     => 'test',
-            'username' => 'test',       'password' => '********',
-            'charset'  => 'utf8',       'timezone' => '+00:00',
+            'host'     => 'localhost', 'name'     => 'test',
+            'username' => 'test',      'password' => '********',
+            'charset'  => 'utf8',      'timezone' => '+00:00',
         ]
     ];
+    private $db;
 
     // forbid idle actions
     private function __clone() {}
@@ -48,8 +47,7 @@ class Db
     public static function init() {
         if (self::$instance == null) {
             self::$instance = new self();
-            self::$instance->db = 
-                Factory::build(new Configuration(self::$instance->cfg));
+            self::$instance->db = new Database(self::$cfg);
             self::$instance->db->connect();
         }
         return self::$instance;
@@ -73,28 +71,27 @@ foreach ($users as $user) {
 
 **Simple Procedural Implementation**
 ```php
-use \Oppa\Configuration;
-use \Oppa\Database\Factory;
+use \Oppa\Database;
 
 static $cfg = [
     'agent'    => 'mysqli',
     'database' => [
-        'host'     => 'localhost',  'name'     => 'test',
-        'username' => 'test',       'password' => '********',
-        'charset'  => 'utf8',       'timezone' => '+00:00',
+        'host'     => 'localhost', 'name'     => 'test',
+        'username' => 'test',      'password' => '********',
+        'charset'  => 'utf8',      'timezone' => '+00:00',
     ]
 ];
 
 // singleton trick (?)
 function db_init() {
     global $cfg;
-    if (!isset($GLOBALS['@db'])) {
-        $db = Factory::build(new Configuration($cfg));
+    if (!isset($GLOBALS['db'])) {
+        $db = new Database($cfg);
         $db->connect();
         // store db object
-        $GLOBALS['@db'] = $db;
+        $GLOBALS['db'] = $db;
     }
-    return $GLOBALS['@db'];
+    return $GLOBALS['db'];
 }
 
 // proxy (shortcut) function
