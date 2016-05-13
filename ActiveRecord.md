@@ -146,3 +146,21 @@ $user = (new Users())->find(1);
 print $user->getFullName(); // Kerem Güneş
 print $user->getUserLink(); // <a href="user.php?id=1">Kerem Güneş</a>
 ```
+
+**Create new entity**
+```php
+$user = $usersObject->entity();
+$user = $usersObject->entity(['id' => 1, ...]);
+```
+
+**Add data to entity**
+```php
+$user->id = 1;
+$user->fromArray(['id' => 1, ...]);
+$user->fromArray(['id' => 1, ...], bool 'reset all data before?');
+```
+
+**Get entity data as array**
+```php
+$data = $user->toArray();
+```
