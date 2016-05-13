@@ -10,7 +10,7 @@ class Users extends ActiveRecord {
     protected $tablePrimary = 'id';
 
     public function __construct() {
-        parent::__construct(db());
+        parent::__construct($db);
     }
 }
 
@@ -72,18 +72,18 @@ $user->old = 100;
 dump $user->save();
 ```
 
-** Removing an object.
+** Deleting an object.
 ```php
-// remove a user "id=1"
-$result = $usersObject->remove(1);
+// delete a user "id=1"
+$result = $usersObject->delete(1);
 dump $result;
 
-// remove a user that already exists "id=1"
+// delete a user that already exists "id=1"
 $user = $usersObject->find(1);
-dump $user->remove();
+dump $user->delete();
 
-// remove users "id=1,2,3"
-$result = $usersObject->remove([1,2,3]);
+// delete users "id=1,2,3"
+$result = $usersObject->delete([1,2,3]);
 dump $result;
 ```
 
@@ -97,7 +97,7 @@ class Users extends ActiveRecord {
     protected $tablePrimary = 'id';
 
     public function __construct() {
-        parent::__construct(db());
+        parent::__construct($db);
     }
 
     public function onFind(Oppa\Query\Builder $query) {
