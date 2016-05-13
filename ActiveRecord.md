@@ -87,7 +87,7 @@ $result = $usersObject->delete([1,2,3]);
 dump $result;
 ```
 
-**Working with relations**
+**Working with `on` helpers**
 
 You can also work with helper methods like `onFind`, `onSave` and `onDelete`.
 
