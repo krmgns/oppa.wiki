@@ -42,7 +42,7 @@ foreach ($users as $user) {
 }
 
 $users = $usersObject->findAll([1111111111,2222222222,3333333333]);
-dump $users->isFound(); // false
+dump $users->isEmpty(); // true
 ```
 
 ** Inserting an object.
