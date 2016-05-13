@@ -1,21 +1,20 @@
-First, you need to set `$db` that be working with.
+
+ActiveRecord aims to simplify CRUD operations providing entity objects.
+
+Simple define a class that extends `Oppa\ActiveRecord`.
 ```php
-use Oppa\Orm\Orm;
+use Oppa\ActiveRecord\ActiveRecord;
 
-Orm::setDatabase($db);
-```
-
-Then, simple define a class that extends `Oppa\Orm`.
-```php
-use Oppa\Orm\Orm;
-
-class Users extends Orm {
+class Users extends ActiveRecord {
     protected $table = 'users';
-    protected $primaryKey = 'id';
-    protected $selectFields = ['id', 'name', 'old'];
+    protected $tablePrimary = 'id';
+
+    public function __construct() {
+        parent::__construct(db());
+    }
 }
 
-// init orm object
+// init ar object
 $usersObject = new Users();
 
 // find one that id=1
@@ -90,45 +89,29 @@ dump $result;
 
 **Working with relations**
 
-You can work with related tables with `\Oppa\Orm` and all you need to fulfill `$relations` property in your ORM object.
-
-Notice: For now, only `select` and `delete` options are valid. 
-
-- In `select` options `join` and `left join` directives will trigger same statements in MySQL.
-- It is recommended to set `group by` option to prevent join action conflicts.
-- `delete` options will trigger a delete action on the child tables using foreign keys to delete row sets. 
+You can also work with helper methods like `onFind`, `onSave` and `onDelete`.
 
 ```php
-use Oppa\Orm\Orm;
-
-class Users extends Orm {
+class Users extends ActiveRecord {
     protected $table = 'users';
-    protected $primaryKey = 'id';
-    protected $selectFields = ['id', 'name'];
+    protected $tablePrimary = 'id';
 
-    protected $relations = [
-        'select' => [
-            'left join' => [
-                ['table' => 'users_score', 'foreign_key' => 'user_id', 'using' => false, 
-                 'fields' => ['sum(score) as score']],
-                ['table' => 'users_login', 'foreign_key' => 'user_id', 'using' => false,
-                 'fields' => ['date_format(from_unixtime(login), "%Y-%m-%d %H:%i:%s") as login']],
-            ],
-            'group by' => 'users.id',
-        ],
-        'delete' => [
-            ['table' => 'users_score', 'foreign_key' => 'user_id'],
-            ['table' => 'users_login', 'foreign_key' => 'user_id']
-        ]
-    ];
+    public function __construct() {
+        parent::__construct(db());
+    }
+
+    public function onFind(Oppa\Query\Builder $query) {
+        // do something with query builder object
+        return $query->joinLeft('user_score', 'user_score.user_id = user.id')
+            ->selectMore('sum(user_score) score');
+    }
 }
 
 $user = (new Users())->find(1);
-print $user->score; // result 30
+print $user->score; 
 
 print_r($user);
-// result
-// Oppa\Orm\Entity Object
+// Oppa\ActiveRecord\Entity Object
 // (
 //     [data:private] => Array
 //         (
@@ -142,15 +125,12 @@ print_r($user);
 
 **Defining object methods**
 
-You can define trivial methods in ORM objects and all these methods will be bound returning entity objects.
+You can define helper (shorcut) methods in your objects and all these methods will be bound returning entity objects.
 
 ```php
-use Oppa\Orm\Orm;
-
-class Users extends Orm {
+class Users extends ActiveRecord {
     protected $table = 'users';
-    protected $primaryKey = 'id';
-    protected $selectFields = ['id', 'first_name', 'last_name'];
+    protected $tablePrimary = 'id';
 
     public function getFullName() {
         return sprintf('%s %s', $this->first_name, $this->last_name);
