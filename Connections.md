@@ -3,7 +3,7 @@
 use Oppa\Database;
 
 $db = new Database($cfg);
-dump $db->connect()->getConnection();
+dump $db->connect()->getLink();
 ```
 
 **Simple connection for single database**
@@ -12,16 +12,16 @@ dump $db->connect()->getConnection();
 $db->connect();
 
 // get connection
-$db->getConnection();
-$db->getConnection('localhost'); // assuming $cfg.database.host = localhost
+$db->getLink();
+$db->getLink('localhost'); // assuming $cfg.database.host = localhost
 
 // close connection
 $db->disconnect();
 $db->disconnect('localhost');
 
 // null (after disconnect call)
-$db->getConnection();
-$db->getConnection('localhost'); 
+$db->getLink();
+$db->getLink('localhost'); 
 ```
 
 **Master/slave connection for multiple databases**
@@ -43,15 +43,15 @@ $db->connect('slave3.mysql.local'); // no more try to connect for slave3, return
 $db->connect('slave3.mysql.local'); // no more try to connect for slave3, return exists
 
 // get master connection
-$db->getConnection();
-$db->getConnection('master');
-$db->getConnection('master.mysql.local');
+$db->getLink();
+$db->getLink('master');
+$db->getLink('master.mysql.local');
 
 // get slave connection(s)
-$db->getConnection('slave'); // random
-$db->getConnection('slave1.mysql.local');
-$db->getConnection('slave2.mysql.local');
-$db->getConnection('slave3.mysql.local');
+$db->getLink('slave'); // random
+$db->getLink('slave1.mysql.local');
+$db->getLink('slave2.mysql.local');
+$db->getLink('slave3.mysql.local');
 
 // close connection(s)
 $db->disconnect('master');
