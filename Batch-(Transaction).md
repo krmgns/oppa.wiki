@@ -1,4 +1,4 @@
-Batch object designed as same as general transaction stuff, but also has a method named as `queue` to queue queries before `run` call. 
+Batch object designed like other general transaction stuff, but also has a method named as `queue` to queue queries before `run` call. [Run](https://github.com/k-gun/oppa/blob/master/src/Batch/Mysqli.php#L76) will handle each query separately (e.g: setting last id or affected rows).
 
 ```php
 // get batch object
