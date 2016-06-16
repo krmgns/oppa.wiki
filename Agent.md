@@ -3,7 +3,7 @@ Agent is your worker on database (aka adapter or something like that).
 **Work with agent**
 ```php
 // get agent
-$agent = $db->getConnection()->getAgent();
+$agent = $db->getLink()->getAgent();
 
 // do work and get worker Result object 
 // that can be iterated after each "select" command
