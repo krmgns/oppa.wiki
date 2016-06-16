@@ -2,7 +2,7 @@
 ```php
 // use and init with exists $db
 use \Oppa\Query\Builder as QueryBuilder;
-$qb = new QueryBuilder($db->getConnection());
+$qb = new QueryBuilder($db->getLink());
 
 // set target table
 $qb->setTable('users');
