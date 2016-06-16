@@ -1,3 +1,5 @@
+Batch object designed as same as general transaction stuff, but also has a method named as `queue` to queue queries before `run` call. 
+
 ```php
 // get batch object
 $batch = $agent->getBatch();
