@@ -55,7 +55,7 @@ class Db
 
     // proxy (shortcut) method
     public function query($sql, array $params = null) {
-        return $this->db->getConnection()->getAgent()->query($sql, $params);
+        return $this->db->getLink()->getAgent()->query($sql, $params);
     }
 }
 
@@ -97,7 +97,7 @@ function db_init() {
 // proxy (shortcut) function
 function db_query($sql, array $params = null) {
     $db = db_init();
-    return $db->getConnection()->getAgent()->query($sql, $params);
+    return $db->getLink()->getAgent()->query($sql, $params);
 }
 
 // make a regular query
