@@ -1,7 +1,7 @@
 
 ActiveRecord aims to simplify CRUD operations providing entity objects.
 
-Simple define a class that extends `Oppa\ActiveRecord`.
+Simple define a class that extends `Oppa\ActiveRecord\ActiveRecord`.
 ```php
 use Oppa\ActiveRecord\ActiveRecord;
 
@@ -11,10 +11,10 @@ class Users extends ActiveRecord {
 }
 
 // init ar object
-$usersObject = new Users($db);
+$users = new Users($db);
 
 // find one that id=1
-$user = $usersObject->find(1);
+$user = $users->find(1);
 dump $user;
 
 // check user found?
@@ -26,60 +26,61 @@ if ($user->isFound()) {
 ** Fetching objects.
 ```php
 // find all
-$users = $usersObject->findAll();
+$users = $users->findAll();
 // find many that id=1,2,3
-$users = $usersObject->findAll([1,2,3]);
-$users = $usersObject->findAll('id in(?)', [[1,2,3]]);
-$users = $usersObject->findAll('id in(?,?,?)', [1,2,3]);
+$users = $users->findAll([1,2,3]);
+$users = $users->findAll('id in(?)', [[1,2,3]]);
+$users = $users->findAll('id in(?,?,?)', [1,2,3]);
 dump $users;
 
 foreach ($users as $user) {
     print $user->name;
 }
 
-$users = $usersObject->findAll([1111111111,2222222222,3333333333]);
+// not found
+$users = $users->findAll([-1,null,'foo']);
 dump $users->isEmpty(); // true
 ```
 
 ** Inserting an object.
 ```php
 // insert a user
-$user = $usersObject->entity();
+$user = $users->entity();
 $user->name = 'Ali';
 $user->old  = 40;
 dump $user->save();
 // or
-$user = $usersObject->save($user);
+$user = $users->save($user);
 // here we will see "id" property filled with last insert id
 dump $user;
 ```
 
 ** Updating an object.
 ```php
-// update a user "id=1"
-$user = $usersObject->entity();
-$user->id  = 1;
+// update a user with "id=1"
+$user = $users->entity();
+$user->id  = 1; // set primary value
 $user->old = 55;
-dump $usersObject->save($user);
+dump $users->save($user);
 
-// update a user that already exists "id=1"
-$user = $usersObject->find(1);
-$user->old = 100;
+// or
+$user = $users->find(1);
+$user->old = 55;
 dump $user->save();
 ```
 
 ** Deleting an object.
 ```php
 // delete a user "id=1"
-$result = $usersObject->delete(1);
+$result = $users->delete(1);
 dump $result;
 
-// delete a user that already exists "id=1"
-$user = $usersObject->find(1);
+// or
+$user = $users->find(1);
 dump $user->delete();
 
 // delete users "id=1,2,3"
-$result = $usersObject->delete([1,2,3]);
+$result = $users->delete([1,2,3]);
 dump $result;
 ```
 
@@ -141,8 +142,8 @@ print $user->getUserLink(); // <a href="user.php?id=1">Kerem Güneş</a>
 
 **Create new entity**
 ```php
-$user = $usersObject->entity();
-$user = $usersObject->entity(['id' => 1, ...]);
+$user = $users->entity();
+$user = $users->entity(['id' => 1, ...]);
 ```
 
 **Add data to entity**
