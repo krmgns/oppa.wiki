@@ -8,14 +8,10 @@ use Oppa\ActiveRecord\ActiveRecord;
 class Users extends ActiveRecord {
     protected $table = 'users';
     protected $tablePrimary = 'id';
-
-    public function __construct() {
-        parent::__construct($db);
-    }
 }
 
 // init ar object
-$usersObject = new Users();
+$usersObject = new Users($db);
 
 // find one that id=1
 $user = $usersObject->find(1);
@@ -96,10 +92,6 @@ class Users extends ActiveRecord {
     protected $table = 'users';
     protected $tablePrimary = 'id';
 
-    public function __construct() {
-        parent::__construct($db);
-    }
-
     public function onFind(Oppa\Query\Builder $query) {
         // do something with query builder object
         return $query->joinLeft('user_score', 'user_score.user_id = user.id')
@@ -107,7 +99,7 @@ class Users extends ActiveRecord {
     }
 }
 
-$user = (new Users())->find(1);
+$user = (new Users($db))->find(1);
 print $user->score; 
 
 print_r($user);
@@ -142,7 +134,7 @@ class Users extends ActiveRecord {
     }
 }
 
-$user = (new Users())->find(1);
+$user = (new Users($db))->find(1);
 print $user->getFullName(); // Kerem Güneş
 print $user->getUserLink(); // <a href="user.php?id=1">Kerem Güneş</a>
 ```
