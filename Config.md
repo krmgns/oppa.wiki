@@ -34,8 +34,8 @@ $cfg = [
         'timezone' => '+00:00',
         'master'   => ['host' => 'master.mysql.local'],
         'slaves'   => [
-            ['host' => 'slave1.mysql.local', 
-                'port' => 3307 /* e.g.. */, 'username' => 'test_on_slave1', 'password' => '...'],
+            ['host' => 'slave1.mysql.local', 'port' => 3307 /* e.g.. */, 
+                'username' => 'test_on_slave1', 'password' => '...'],
             ['host' => 'slave2.mysql.local', ...],
             ['host' => 'slave3.mysql.local', ...],
         ],
