@@ -32,7 +32,7 @@ $cfg = [
         'password' => '********',
         'charset'  => 'utf8', 
         'timezone' => '+00:00',
-        'master'   => ['host' => 'master.mysql.local'],
+        'master'   => ['host' => 'master.mysql.local', 'port' => 3306],
         'slaves'   => [
             ['host' => 'slave1.mysql.local', 'port' => 3307 /* e.g.. */, 
                 'username' => 'test_on_slave1', 'password' => '...'],
