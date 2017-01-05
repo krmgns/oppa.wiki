@@ -27,13 +27,17 @@ $cfg = [
     'agent'    => 'mysql',
     'sharding' => true,
     'database' => [
-        'username' => 'test', 'password' => '********',
-        'charset'  => 'utf8', 'timezone' => '+00:00',
-        'master'     => ['host' => 'master.mysql.local', 'name' => 'test', 'port' => 3307],
-        'slaves'     => [
-            ['host' => 'slave1.mysql.local', 'name' => 'test'],
-            ['host' => 'slave2.mysql.local', 'name' => 'test'],
-            ['host' => 'slave3.mysql.local', 'name' => 'test'],
+        'name'     => 'test',
+        'username' => 'test', 
+        'password' => '********',
+        'charset'  => 'utf8', 
+        'timezone' => '+00:00',
+        'master'   => ['host' => 'master.mysql.local'],
+        'slaves'   => [
+            ['host' => 'slave1.mysql.local', 
+                'port' => 3307 /* e.g.. */, 'username' => 'test_on_slave1', 'password' => '...'],
+            ['host' => 'slave2.mysql.local', ...],
+            ['host' => 'slave3.mysql.local', ...],
         ],
     ]
 ];
