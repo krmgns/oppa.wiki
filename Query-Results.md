@@ -1,3 +1,4 @@
+
 Query result should be two types after query actions. 
 
 In this example, result will be `Oppa\Query\Result\Result`;
@@ -8,10 +9,11 @@ $agent->query('select * from `users`');
 $result = $agent->getResult();
 
 // result comes with a bunch of useful methods
-if ($result->count()) ..
-if ($result->getRowsCount()) ..
+if ($result->hasData()) ..
+if ($result->count() > 0) ..
+if ($result->getRowsCount() > 0) ..
 // or 
-if ($agent->rowsCount()) ..
+if ($agent->rowsCount() > 0) ..
 
 // iterable
 foreach ($result as $user) {
@@ -19,10 +21,11 @@ foreach ($result as $user) {
 }
 
 // more useful methods for selects
-$users = $result->getData();
-$firstUser = $result->getData(0);
-$firstUser = $result->first();
-$lastUser = $result->last();
+$users     = $result->getData();
+$userFirst = $result->getDataItem(0);
+$userFirst = $result->item(0);
+$userFirst = $result->itemFirst();
+$userLast  = $result->itemLast();
 ```
 
 But here, will be array or object or null;
@@ -58,18 +61,18 @@ $agent->insert('users', [['name' => 'Bob', 'old' => 30], ['name' => 'Kerem', 'ol
 print $agent->id();
 print $result->getId();
 // print all ids
-print_r($agent->id(true));
-print_r($result->getId(true));
+print $agent->id();
+print $result->getId();
 
 // update results
 $result = $agent->query('update `users` set old = 30 where id = ?', [1]);
-print $result->getrRowsAffected();                            // int 1
+print $result->getRowsAffected();                             // int 1
 print $agent->update('users', ['old' => 30], 'id = ?', [1]);  // int 1
 print $agent->rowsAffected();                                 // int 1
 
 // delete results
 $result = $agent->query('delete from `users` where id = ?', [1]);
-print $result->getrRowsAffected();                            // int 1
+print $result->getRowsAffected();                             // int 1
 print $agent->delete('users', 'id = ?', [1]);                 // int 1
 print $agent->rowsAffected();                                 // int 1
 ```
