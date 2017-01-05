@@ -106,7 +106,7 @@ class Users extends ActiveRecord {
     }
 
     public function onRemove($result) {
-        // if update: affected rows
+        // affected rows
         dump $result; 
     }
 }
