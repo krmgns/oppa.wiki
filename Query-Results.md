@@ -17,7 +17,7 @@ if ($agent->rowsCount() > 0) ..
 
 // iterable
 foreach ($result as $user) {
-    print $user->name;
+    dump $user->name;
 }
 
 // more useful methods for selects
@@ -31,7 +31,7 @@ $userLast  = $result->itemLast();
 But here, will be array or object or null;
 ```php
 $user = $agent->get('select * from `users`');
-print $user->name;
+dump $user->name;
 ```
 
 And here, will be array
@@ -41,7 +41,7 @@ $users = $agent->getAll('select * from `users`');
 $users = $agent->select('users');
 if (!empty($users)) {
     foreach ($users as $user) {
-        print $user->name;
+        dump $user->name;
     }
 }
 ```
@@ -52,29 +52,29 @@ if (!empty($users)) {
 $result = $agent->query("insert into `users` values(null,?,?)", ['Bob',30]);
 $agent->insert('users', ['name' => 'Bob', 'old' => 30]);
 // print last id
-print $agent->id();
-print $result->getId();
+dump $agent->id();
+dump $result->getId();
 
 // multi insert results
-$agent->insert('users', [['name' => 'Bob', 'old' => 30], ['name' => 'Kerem', 'old' => 30]]);
+$agent->insert('users', [['name' => 'Bob'], ['name' => 'Kerem']]);
 // print last id
-print $agent->id();
-print $result->getId();
-// print all ids
-print $agent->id();
-print $result->getId();
+dump $agent->id();
+dump $result->getId();
+// print all last ids
+dump $agent->ids();
+dump $result->getIds();
 
 // update results
 $result = $agent->query('update `users` set old = 30 where id = ?', [1]);
-print $result->getRowsAffected();                             // int 1
-print $agent->update('users', ['old' => 30], 'id = ?', [1]);  // int 1
-print $agent->rowsAffected();                                 // int 1
+dump $result->getRowsAffected();                             // int 1
+dump $agent->update('users', ['old' => 30], 'id = ?', [1]);  // int 1
+dump $agent->rowsAffected();                                 // int 1
 
 // delete results
 $result = $agent->query('delete from `users` where id = ?', [1]);
-print $result->getRowsAffected();                             // int 1
-print $agent->delete('users', 'id = ?', [1]);                 // int 1
-print $agent->rowsAffected();                                 // int 1
+dump $result->getRowsAffected();                             // int 1
+dump $agent->delete('users', 'id = ?', [1]);                 // int 1
+dump $agent->rowsAffected();                                 // int 1
 ```
 
 Reset results;
