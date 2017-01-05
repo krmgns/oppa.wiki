@@ -1,3 +1,4 @@
+
 **Initializing**
 
 ```php
@@ -10,7 +11,7 @@ $config = new Config(array $cfg);
 
 ```php
 $cfg = [
-    'agent'    => 'mysqli',
+    'agent'    => 'mysql',
     'database' => [
         'host'     => 'localhost',  'name'     => 'test',
         'username' => 'test',       'password' => '********',
@@ -23,7 +24,7 @@ $cfg = [
 
 ```php
 $cfg = [
-    'agent'    => 'mysqli',
+    'agent'    => 'mysql',
     'sharding' => true,
     'database' => [
         'username' => 'test', 'password' => '********',
@@ -42,7 +43,7 @@ $cfg = [
 
 ```php
 // change fetch type
-$cfg.database.fetch_type => 'object @default', 'array_assoc', 'array_num', 'array_both'
+$cfg.database.fetch_type => 'object @default', 'array_asc', 'array_num', 'array_ascnum'
 
 // port & socket
 $cfg.database.port => 'port number'
@@ -52,25 +53,26 @@ $cfg.database.master.port => 'port number'
 
 // connect options
 // see supported constants for mysqli: http://php.net/mysqli.real_connect
-// notice: each option key must be valid mysqli contant name --as string--
-$cfg.database.connect_options => ['mysqli_opt_connect_timeout' => 5, ...]
+$cfg.database.connect_options => [MYSQLI_OPT_CONNECT_TIMEOUT => 5, ...]
 
 // activate profiling
 $cfg.profile => true
 
 // type converting on result data
-// implemented for only (all)int's and float|double|decimal|real
-$cfg.map_result = true
-// this needs option above and notice that
-// works only if field tinyint(1) and field value === 1|0 (please use carefully!)
-$cfg.map_result_tiny2bool = true|false
+// implemented for only all int(s) and float(s)
+$cfg.map_result = true|false
+// this needs option above
+// pgsql: works if field = boolean
+// mysql: works if field = tinyint(1) and field value === 1|0 (please use carefully!)
+// pgsql&mysql: works if field = bit(1) and field value === '1'|'0' (please use carefully!)
+$cfg.map_result_bool = true|false
 
 // activate query logging
 // notice: Oppa tries to secure your log directory, but also it is your responsibility
 $cfg.query_log => true
-$cfg.query_log_level => \Oppa\Logger::ALL
+$cfg.query_log_level => Oppa\Logger::ALL
 // or 
-$cfg.query_log_level => \Oppa\Logger::INFO | \Oppa\Logger::FAIL
+$cfg.query_log_level => Oppa\Logger::INFO | Oppa\Logger::FAIL
 $cfg.query_log_directory => '/path/to/.logs/db' // required if query_log=true
 
 // error handler options (used for only query errors)
