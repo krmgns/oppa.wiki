@@ -15,7 +15,6 @@ $users = new Users($db);
 
 // find one that id=1
 $user = $users->find(1);
-dump $user;
 
 // check user found?
 if ($user->isFound()) {
@@ -69,34 +68,46 @@ $user->old = 55;
 dump $user->save();
 ```
 
-** Deleting an object.
+** Removing an object.
 ```php
-// delete a user "id=1"
-$result = $users->delete(1);
-dump $result;
-
-// or
 $user = $users->find(1);
-dump $user->delete();
+if ($user->isFound()) {
+    dump $user->remove();
+}
+// or
+$user = $users->entity();
+$user->id = 1;
+dump $user->remove();
 
-// delete users "id=1,2,3"
-$result = $users->delete([1,2,3]);
-dump $result;
+
+// remove users "id=1,2,3"
+dump $users->removeAll([1,2,3]);
 ```
 
 **Working with `on` helpers**
 
-You can also work with helper methods like `onFind`, `onSave` and `onDelete`.
+You can also work with helper methods like `onFind`, `onSave` and `onRemove`.
 
 ```php
 class Users extends ActiveRecord {
     protected $table = 'users';
     protected $tablePrimary = 'id';
 
-    public function onFind(Oppa\Query\Builder $query) {
+    public function onFind(\Oppa\Query\Builder $query) {
         // do something with query builder object
         return $query->joinLeft('user_score', 'user_score.user_id = user.id')
-            ->selectMore('sum(user_score) score');
+            ->selectMore('sum(user_score) as score');
+    }
+
+    public function onSave($result) {
+        // if insert: last insert id 
+        // if update: affected rows
+        dump $result; 
+    }
+
+    public function onRemove($result) {
+        // if update: affected rows
+        dump $result; 
     }
 }
 
@@ -125,13 +136,14 @@ class Users extends ActiveRecord {
     protected $table = 'users';
     protected $tablePrimary = 'id';
 
-    public function getFullName() {
-        return sprintf('%s %s', $this->first_name, $this->last_name);
-    }
-
-    public function getUserLink() {
-        return sprintf('<a href="user.php?id=%s">%s</a>', 
-            $this->id, $this->getFullName());
+    public function onEntity($entity) {
+        $entity->addMethod('getFullName', function() {
+            return sprintf('%s %s', $this->first_name, $this->last_name);
+        });
+        $entity->addMethod('getUserLink', function() {
+            return sprintf('<a href="user.php?id=%s">%s</a>', 
+                $this->id, $this->getFullName());
+        });
     }
 }
 
@@ -148,12 +160,11 @@ $user = $users->entity(['id' => 1, ...]);
 
 **Add data to entity**
 ```php
-$user->id = 1;
-$user->fromArray(['id' => 1, ...]);
-$user->fromArray(['id' => 1, ...], bool 'reset all data before?');
+$user->setData(['id' => 1, ...]);
 ```
 
-**Get entity data as array**
+**Get entity data as array|object**
 ```php
 $data = $user->toArray();
+$data = $user->toObject();
 ```
