@@ -88,7 +88,15 @@ $agent->prepare('sid = :sid, pid = :pid, a = ?, tid = :tid, b = %f, c = ?', [
     999
 ]);
 
+// escape string
+$agent->escapeString("Hel'lo"); // mysql: 'Hel\'lo', pgsql: 'Hel''lo'
+$agent->escapeString("Hel'lo", false); // // mysql: Hel\'lo, pgsql: Hel''lo
+
 // escape an identifier, result is `id`
 $agent->escapeIdentifier('id');
 $agent->escapeIdentifier('`id`');
+
+// pgsql methods
+$agent->escapeBytea(...);
+$agent->unescapeBytea(...);
 ```
