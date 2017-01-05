@@ -15,8 +15,8 @@ try {
     // rollback
     $batch->cancel();
 }
-// set autocommit=1
-$batch->unlock(); (not needed for pgsql)
+// set autocommit=1 (not needed for pgsql)
+$batch->unlock(); 
 
 // get insert id if success
 $result = $batch->getResult();
@@ -55,7 +55,7 @@ foreach ($batch->getResults() as $result) {
     dump $result->getId();
 }
 // or 
-dump $batch->getResultsIds(/* bool: merge=true */);
+dump $batch->getResultsIds(/* bool $merge=true */);
 
 // remove query queue and empty result array
 $batch->reset();
