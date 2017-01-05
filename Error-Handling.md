@@ -2,7 +2,7 @@ Oppa tries to keep it secure the development process throwing each error and giv
 
 ```php
 try {
-    $agent->query("select * from `noneexists`");
+    // if things go wrong
 } catch (\Throwable $e) {
     print $e->getMessage();
 }
@@ -14,5 +14,25 @@ You can also define your query error handler in configuration that --used for on
 $cfg.query_error_handler => function($e, $query, $queryParams) {
     print $e->getMessage();
     // throw $e;
+}
+```
+
+**List of Exceptions
+
+```php
+Oppa\Exception\Error
+Oppa\Exception\SqlException // (contains getSqlState() method)
+   Oppa\Exception\ConnectionException
+   Oppa\Exception\QueryException
+Oppa\Exception\InvalidConfigException
+Oppa\Exception\InvalidKeyException
+Oppa\Exception\InvalidValueException
+
+// catch en error while querying mysql
+try {
+    $agent->query("select * from noneexists");
+} catch (Oppa\Exception\QueryException $e) {
+    print $e->getMessage();
+    print $e->getSqlState(); // 42S02 == Oppa\SqlState\Mysql::ER_UNKNOWN_TABLE
 }
 ```
