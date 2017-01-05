@@ -63,7 +63,7 @@ class Db
 $db = Db::init();
 
 // make a regular query
-$users = $db->query("select * from `users` limit 3");
+$users = $db->query("select * from users limit 3");
 foreach ($users as $user) {
     print $user->name;
 }
@@ -83,9 +83,9 @@ static $cfg = [
 ];
 
 // singleton trick (?)
-function db_init() {
-    global $cfg;
+function db() {
     if (!isset($GLOBALS['db'])) {
+        global $cfg;
         $db = new Database($cfg);
         $db->connect();
         // store db object
@@ -96,12 +96,11 @@ function db_init() {
 
 // proxy (shortcut) function
 function db_query($sql, array $params = null) {
-    $db = db_init();
-    return $db->getLink()->getAgent()->query($sql, $params);
+    return db()->getLink()->getAgent()->query($sql, $params);
 }
 
 // make a regular query
-$users = db_query("select * from `users` limit 3");
+$users = db_query("select * from users limit 3");
 foreach ($users as $user) {
     print $user->name;
 }
