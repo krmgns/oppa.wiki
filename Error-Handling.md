@@ -27,12 +27,14 @@ Oppa\Exception\SqlException // (contains getSqlState() method)
 Oppa\Exception\InvalidConfigException
 Oppa\Exception\InvalidKeyException
 Oppa\Exception\InvalidValueException
+Oppa\Exception\InvalidQueryException
+Oppa\Exception\InvalidResourceException
 
 // catch en error while querying mysql
 try {
     $agent->query("select * from noneexists");
 } catch (Oppa\Exception\QueryException $e) {
     print $e->getMessage();
-    print $e->getSqlState(); // 42S02 == Oppa\SqlState\Mysql::ER_UNKNOWN_TABLE
+    print $e->getSqlState(); // 42S02 == Oppa\SqlState\Mysql::UNKNOWN_TABLE
 }
 ```
