@@ -35,6 +35,8 @@ try {
     $agent->query("select * from noneexists");
 } catch (Oppa\Exception\QueryException $e) {
     print $e->getMessage();
-    print $e->getSqlState(); // 42S02 == Oppa\SqlState\Mysql::UNKNOWN_TABLE
+    if ($e->getSqlState() == Oppa\SqlState\Mysql::UNKNOWN_TABLE) {
+        print 'Nö table!';
+    }
 }
 ```
