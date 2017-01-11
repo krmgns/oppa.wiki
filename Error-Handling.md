@@ -44,19 +44,19 @@ try {
 }
 ```
 
-**List of States
+**List of SQL States
 
 ```php
-Oppa\SqlState\SqlState // Oppa specific states
-Oppa\SqlState\Mysql    // MySQL states
-Oppa\SqlState\Pgsql    // PostgreSQL states
+Oppa\SqlState\SqlState         // Oppa specific states
+Oppa\SqlState\Mysql            // MySQL states
+Oppa\SqlState\Pgsql            // PostgreSQL states
 Oppa\SqlState\MysqlServerError // MySQL server error codes
 Oppa\SqlState\MysqlClientError // MySQL client error codes
 ```
 
-**About States
+**SQL States Notes
 
-- For `Oppa\Exception\ConnectionException`s use `Oppa\SqlState\SqlState` constants.
+- For `Oppa\Exception\ConnectionException`'s use `Oppa\SqlState\SqlState` constants.
 - For MySQL: `$e->getCode() == Oppa\SqlState\Mysql...Error::xxx` more reliable than `$e->getSqlState() == xxx`. 
-- For PostgreSQL: `$e->getCode()` doesn't work 'bcos it has no error codes. Use `$e->getSqlState() == Oppa\SqlState\Pgsql::xxx`.
+- For PostgreSQL: `$e->getCode()` doesn't work 'bcos it has no error codes, use `$e->getSqlState() == Oppa\SqlState\Pgsql::xxx` instead.
  
