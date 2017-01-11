@@ -35,8 +35,28 @@ try {
     $agent->query("select * from noneexists");
 } catch (Oppa\Exception\QueryException $e) {
     print $e->getMessage();
-    if ($e->getSqlState() == Oppa\SqlState\Mysql::UNKNOWN_TABLE) {
+    if ($e->getCode() == Oppa\SqlState\MysqlServerError::NO_SUCH_TABLE) {
+        print 'Nö table!';
+    }
+    if ($e->getSqlState() == Oppa\SqlState\Mysql::NO_SUCH_TABLE) {
         print 'Nö table!';
     }
 }
 ```
+
+**List of States
+
+```php
+Oppa\SqlState\SqlState // Oppa specific states
+Oppa\SqlState\Mysql    // MySQL states
+Oppa\SqlState\Pgsql    // PostgreSQL states
+Oppa\SqlState\MysqlServerError // MySQL server error codes
+Oppa\SqlState\MysqlClientError // MySQL client error codes
+```
+
+**About States
+
+- For `Oppa\Exception\ConnectionException`s use `Oppa\SqlState\SqlState` constants.
+- For MySQL: `$e->getCode() == Oppa\SqlState\Mysql...Error::xxx` more reliable than `$e->getSqlState() == xxx`. 
+- For PostgreSQL: `$e->getCode()` doesn't work 'bcos it has no error codes. Use `$e->getSqlState() == Oppa\SqlState\Pgsql::xxx`.
+ 
