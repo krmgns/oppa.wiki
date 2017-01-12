@@ -46,8 +46,9 @@ $cfg = [
 **Extra options**
 
 ```php
-// change fetch type
-$cfg.database.fetch_type => 'object @default', 'array_asc', 'array_num', 'array_ascnum'
+// change fetch type 
+$cfg.fetch_type => 'object @default', 'array_asc', 'array_num', 'array_ascnum'
+$cfg.fetch_limit => 123 // 1000 @default
 
 // port & socket
 $cfg.database.port => 'port number'
