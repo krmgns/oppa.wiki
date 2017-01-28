@@ -72,20 +72,21 @@ $agent->escape('id = %s', ['1']);  // id = '1'
 $agent->escape('id = :id', ['id' => '1']);  // id = '1'
 $agent->escape('id = ?', ['1"']);  // id = '1\"'
 
-// casts id as integer
-$agent->escape('id = %d', [1]);     // id = 1
-$agent->escape('id = %f', [1]);     // id = 1.000000
-$agent->escape('id = %F', [1]);     // id = 1.000000
+// casts id as int or float
+$agent->escape('id = %i', [1]); // id = 1
+$agent->escape('id = %f', [1]); // id = 1.000000
 
 // all in one, if coder is some crazy but non-named params must be in order
-// out: sid = 'sid value', pid = 'pid value', a = 'aaa', tid = 'tid value', b = 9000.100000, c = 999
-$agent->prepare('sid = :sid, pid = :pid, a = ?, tid = :tid, b = %f, c = ?', [
+// out: sid = 'sid value', pid = 'pid value', a = 'aaa', tid = 'tid value', b = 999, c = 900.123000, word = word_value, string = 'string_value'
+$agent->prepare('sid = :sid, pid = :pid, a = ?, tid = :tid, b = %i, c = %f, word = %w, string = %s', [
     'pid' => 'pid value',
     'sid' => 'sid value',
     'aaa',
-    '9000.1',
+    999,
     'tid' => 'tid value',
-    999
+    900.123,
+    'word_value',
+    'string_value'
 ]);
 
 // escape string
