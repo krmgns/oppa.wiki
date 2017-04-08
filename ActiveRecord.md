@@ -96,7 +96,7 @@ class Users extends ActiveRecord {
     public function onFind(\Oppa\Query\Builder $query) {
         // do something with query builder object
         return $query->joinLeft('user_score', 'user_score.user_id = user.id')
-            ->selectMore('sum(user_score) as score');
+            ->selectMore('sum(user_score.score) as score');
     }
 
     public function onSave($result) {
